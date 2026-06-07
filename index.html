@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VANGUARD | Premium Men's Fashion</title>
+    <link rel="stylesheet" href="css/style.css">!
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="logo">VANGUARD</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <div class="cart-icon" id="cartBtn">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Elevate Your Style</h1>
+            <p>Premium Men's Collection — Autumn/Winter 2026</p>
+            <a href="#shop" class="btn">Shop Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <section id="categories" class="categories">
+        <h2 class="section-title">Curated Categories</h2>
+        <div class="category-grid">
+            <div class="category-card" onclick="setCategoryFilter('Suits')">
+                <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=500&q=80" alt="Suits">
+                <div class="category-overlay"><h3>Suits</h3></div>
+            </div>
+            <div class="category-card" onclick="setCategoryFilter('Jackets')">
+                <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=500&q=80" alt="Jackets">
+                <div class="category-overlay"><h3>Jackets</h3></div>
+            </div>
+            <div class="category-card" onclick="setCategoryFilter('Shirts')">
+                <img src="https://images.unsplash.com/photo-1620012253295-c05518e99342?auto=format&fit=crop&w=500&q=80" alt="Shirts">
+                <div class="category-overlay"><h3>Shirts</h3></div>
+            </div>
+            <div class="category-card" onclick="setCategoryFilter('Shoes')">
+                <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=500&q=80" alt="Shoes">
+                <div class="category-overlay"><h3>Shoes</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="shop" class="shop-container">
+        <h2 class="section-title">The Collection</h2>
+        
+        <div class="shop-workspace">
+            <aside class="filters-sidebar">
+                <h3>Filters</h3>
+                <div class="filter-group">
+                    <label for="categoryFilter">Category</label>
+                    <select id="categoryFilter">
+                        <option value="all">All Items</option>
+                        <option value="Suits">Suits & Blazers</option>
+                        <option value="Jackets">Jackets & Coats</option>
+                        <option value="Shirts">Premium Shirts</option>
+                        <option value="Shoes">Luxury Footwear</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sortFilter">Sort By</label>
+                    <select id="sortFilter">
+                        <option value="default">Default</option>
+                        <option value="low-high">Price: Low to High</option>
+                        <option value="high-low">Price: High to Low</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label id="priceLabel">Max Price: $300</label>
+                    <input type="range" id="priceFilter" min="40" max="300" value="300">
+                </div>
+            </aside>
+
+            <main class="products-grid" id="productsDisplay">
+                </main>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80" alt="Our Story">
+        </div>
+        <div class="about-text">
+            <h2>Our Heritage</h2>
+            <p>Founded with a vision to merge classic luxury tailoring with contemporary urban sensibilities, VANGUARD curates wardrobe essentials for the modern gentleman. We prioritize premium materials, sustainable sourcing, and flawless execution.</p>
+        </div>
+    </section>
+
+    <div class="cart-modal-overlay" id="cartModal">
+        <div class="cart-modal">
+            <div class="cart-header">
+                <h2>Your Shopping Bag</h2>
+                <span class="close-modal" id="closeCart">&times;</span>
+            </div>
+            <div class="cart-items-container" id="cartItemsContainer">
+                </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total Amount:</span>
+                    <span id="cartTotalSum">$0.00</span>
+                </div>
+                <button class="checkout-btn" onclick="alert('Thank you for shopping with VANGUARD!')">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>VANGUARD</h3>
+                <p>Exquisite apparel tailored for the modern silhouette.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#about">Our Story</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Join the Elite Club</h4>
+                <div class="subscribe-box">
+                    <input type="email" placeholder="Enter your email...">
+                    <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 VANGUARD Luxury Attire. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
